@@ -1,0 +1,19 @@
+services:
+  adminer-editor:
+    image: adminer:latest
+    container_name: adminer-editor
+    ports:
+      - "8081:8080"
+    environment:
+      - ADMINER_DEFAULT_SERVER=gatekeeper-postgres-1
+      - ADMINER_DESIGN=nette
+      - ADMINER_PLUGINS=tables-filter tinymce
+    volumes:
+      - ./login-servers.php:/var/www/html/plugins-enabled/login-servers.php
+    networks:
+      - gatekeeper_node-network
+    restart: unless-stopped
+
+networks:
+  gatekeeper_node-network:
+    external: true
